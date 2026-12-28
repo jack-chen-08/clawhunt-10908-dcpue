@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>澄洋云 DC-7 · PUE 与制冷能耗看板（10908 参考成品）</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app" data-range="7" data-scene="dc-pue">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="var(--c-accent)"/>
+        <rect x="10" y="9" width="20" height="6" rx="2" fill="#FFFFFF" opacity=".95"/>
+        <rect x="10" y="17" width="20" height="6" rx="2" fill="#FFFFFF" opacity=".72"/>
+        <rect x="10" y="25" width="12" height="6" rx="2" fill="#FFE7A8"/>
+        <circle cx="26.5" cy="28" r="2.2" fill="#FFFFFF"/>
+      </svg>
+      <div class="brand-text">
+        <b>澄洋云 · DC-7 机房</b>
+        <span>PUE 与制冷能耗看板 · 合成数据演示（非真实机房）</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="stamp" data-testid="data-range-note">数据区间 2026-11-28 – 2026-12-27 · 日粒度 30 天</span>
+      <div class="range-switch" role="group" aria-label="时间范围切换">
+        <button type="button" class="range-btn" data-testid="range-7" data-range="7" aria-pressed="true">近 7 天</button>
+        <button type="button" class="range-btn" data-testid="range-30" data-range="30" aria-pressed="false">近 30 天</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="数值摘要区">
+    <div class="tile" data-testid="sum-pue" data-value="">
+      <span class="tile-k">加权均值 PUE</span>
+      <span class="tile-v"><span id="sum-pue-num">–</span></span>
+      <span class="tile-s" id="sum-pue-sub">–</span>
+    </div>
+    <div class="tile" data-testid="sum-peak" data-value="" data-pue="">
+      <span class="tile-k">最高 PUE 日</span>
+      <span class="tile-v"><span id="sum-peak-num">–</span><em id="sum-peak-val">–</em></span>
+      <span class="tile-s" id="sum-peak-sub">–</span>
+    </div>
+    <div class="tile" data-testid="sum-cool" data-value="">
+      <span class="tile-k">制冷能耗占比</span>
+      <span class="tile-v"><span id="sum-cool-num">–</span><em>%</em></span>
+      <span class="tile-s" id="sum-cool-sub">–</span>
+    </div>
+    <div class="tile" data-testid="sum-nat" data-value="">
+      <span class="tile-k">自然冷却小时</span>
+      <span class="tile-v"><span id="sum-nat-num">–</span><em>h</em></span>
+      <span class="tile-s" id="sum-nat-sub">–</span>
+    </div>
+    <div class="tile tile-alert" data-testid="sum-over" data-value="">
+      <span class="tile-k">超阈值天数</span>
+      <span class="tile-v"><span id="sum-over-num">–</span><em>天</em></span>
+      <span class="tile-s" id="sum-over-sub">PUE &gt; 1.55</span>
+    </div>
+  </section>
+
+  <section class="card chart-card">
+    <div class="chart-head">
+      <div>
+        <h1 id="chart-title">PUE · 近 7 天</h1>
+        <p id="chart-note">均值 = Σ总能耗 / ΣIT 能耗（能耗加权，不是日 PUE 的算术平均）· 阈值带上限 1.55</p>
+      </div>
+      <div class="legend" id="legend">
+        <span><i class="line" style="background:var(--c-pue)"></i>日 PUE</span>
+        <span><i class="band"></i>合规带 ≤ 1.55</span>
+        <span><i class="anom"></i>异常日 &gt; 1.55</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 1112 236" width="1112" height="236" role="img"
+           aria-label="PUE 近 7 天折线图，含 1.55 阈值带与异常日高亮"
+           data-testid="chart" data-chart-type="line" data-range="7">
+        <g id="g-band"></g>
+        <g id="g-grid"></g>
+        <g id="g-y"></g>
+        <g id="g-anom"></g>
+        <g id="g-series"></g>
+        <g id="g-x"></g>
+        <g id="g-hit"></g>
+      </svg>
+      <div id="tooltip" data-testid="tooltip" data-date="" data-value="" hidden>
+        <span id="tooltip-date">–</span><b id="tooltip-value">–</b>
+        <span id="tooltip-extra">–</span>
+      </div>
+    </div>
+    <div class="day-strip">
+      <div class="day-head">
+        <span class="day-date" id="day-date">–</span>
+        <span class="pill" id="day-badge" data-testid="day-badge">–</span>
+      </div>
+      <ul class="day-rows" id="day-rows" data-testid="day-rows"></ul>
+      <div class="anom-box">
+        <span class="anom-cap">异常日</span>
+        <ul class="anom-list" id="anomaly-list" data-testid="anomaly-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <section class="card stack-card">
+      <div class="card-head">
+        <h2>分项能耗 · 逐日堆叠</h2>
+        <span class="sub" id="stack-sub">近 7 天 · MWh</span>
+      </div>
+      <svg id="stack-chart" viewBox="0 0 452 176" width="452" height="176" role="img"
+           aria-label="分项能耗堆叠柱状图：IT、制冷、配电损耗" data-testid="stack-chart"
+           data-chart-type="stacked" data-range="7">
+        <g id="stack-grid"></g>
+        <g id="stack-bars"></g>
+        <g id="stack-x"></g>
+      </svg>
+      <div class="card-legend">
+        <span><i style="background:var(--c-it)"></i>IT 设备</span>
+        <span><i style="background:var(--c-cooling)"></i>制冷（冷机+水泵+CRAH）</span>
+        <span><i style="background:var(--c-loss)"></i>配电损耗</span>
+      </div>
+      <div class="card-note">1 MWh = 1000 kWh；堆叠高度按 kWh 等比映射，缺测日留空不补 0</div>
+    </section>
+
+    <section class="card gauge-card">
+      <div class="card-head">
+        <h2>装机与负载</h2>
+        <span class="sub" id="gauge-sub">最新有效日</span>
+      </div>
+      <svg id="gauge" viewBox="0 0 264 176" width="264" height="176" role="img"
+           aria-label="机柜上架率环图与当前负载率仪表" data-testid="gauge"
+           data-chart-type="donut" data-range="7">
+        <g id="gauge-body"></g>
+      </svg>
+      <div class="gauge-figs">
+        <span id="gauge-racks">–</span>
+        <span id="gauge-load">–</span>
+      </div>
+    </section>
+
+    <section class="card scatter-card">
+      <div class="card-head">
+        <h2>湿球温度 × PUE</h2>
+        <span class="sub" id="scatter-sub">近 7 天</span>
+      </div>
+      <svg id="scatter-chart" viewBox="0 0 340 176" width="340" height="176" role="img"
+           aria-label="室外湿球温度与 PUE 散点图，阴影为自然冷却可用区间" data-testid="scatter-chart"
+           data-chart-type="scatter" data-range="7">
+        <g id="scatter-body"></g>
+      </svg>
+      <div class="card-legend">
+        <span><i style="background:var(--c-natural)"></i>自然冷却可用 &gt; 0 h</span>
+        <span><i style="background:var(--c-inkFaint)"></i>其余有效日</span>
+        <span><i class="zone"></i>湿球 &lt; 14°C</span>
+      </div>
+      <div class="card-note" id="scatter-note">–</div>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <span>合成数据 · 非真实机房 · 品牌「澄洋云」为虚构 · 生成器 02_inputs/tools/gen_inputs.py（seed=2026110908）</span>
+    <span aria-live="polite" id="aria-live" class="sr-only"></span>
+  </footer>
+</div>
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

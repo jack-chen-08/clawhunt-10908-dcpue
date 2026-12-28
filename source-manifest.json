@@ -1,0 +1,165 @@
+{
+ "count": 32,
+ "files": [
+  {
+   "path": ".gitignore",
+   "bytes": 55,
+   "sha256": "e39c9c198e048cb70c0dfc7d9fca890780bc84e98d9395be94dc8dec5b12cd60"
+  },
+  {
+   "path": "01_requirement/原始需求.md",
+   "bytes": 3985,
+   "sha256": "7dab3db18d76e4e66affe1f3c76097a2e68f7ab5ce3a1a01453a5bfd557b46ca"
+  },
+  {
+   "path": "02_inputs/REPRO.md",
+   "bytes": 2983,
+   "sha256": "59377140e9706f7e98c7e476d8d98dd4cfd584cda260b1d35ec54cc76a621e12"
+  },
+  {
+   "path": "02_inputs/data.csv",
+   "bytes": 2574,
+   "sha256": "3399d477e99de41f8cb9612570331229d6dbaca970f30bc46bdc5e833e69f546"
+  },
+  {
+   "path": "02_inputs/data.json",
+   "bytes": 24635,
+   "sha256": "46a63ee061d0a2204ca4adff305e507db2b2abe88c90ac016f66a550c00e4f06"
+  },
+  {
+   "path": "02_inputs/palette.json",
+   "bytes": 726,
+   "sha256": "e8416a525dc9927a75f584c58b51d3cf1f38a770c3d591672994323bbc7a0c4a"
+  },
+  {
+   "path": "02_inputs/scene.json",
+   "bytes": 7523,
+   "sha256": "034772427581ec090c2028c50d038c844c2893a83c48c53afd394164bd25b48c"
+  },
+  {
+   "path": "02_inputs/tools/gen_inputs.py",
+   "bytes": 19430,
+   "sha256": "73d81c68672a5ace7ea4d72e8e08fbb72bd507bae0e894703bb5b667f93e3eb1"
+  },
+  {
+   "path": "02_inputs/tools/make_ref_shots.py",
+   "bytes": 1701,
+   "sha256": "5be26b97a1d7402d234495552513ea5d48ea4ecf076b3d004cd8f383cb5b63d1"
+  },
+  {
+   "path": "02_inputs/参考图/p01_PUE近7天_默认.png",
+   "bytes": 144051,
+   "sha256": "5b2a1e14b84d479fa004d0514c88662d858ddb5cbaa9bfd307c071849a39ae06"
+  },
+  {
+   "path": "02_inputs/参考图/p02_PUE近30天_异常日选中.png",
+   "bytes": 171159,
+   "sha256": "7f6d28efdb773307ab5f1a1b7021ab2c9da14bc6c01d2ae9309fe286fa45b299"
+  },
+  {
+   "path": "02_inputs/参考图/p03_冷冻水与自然冷却_30天.png",
+   "bytes": 165823,
+   "sha256": "1c0bc42aa3bf1d4ea49061bb5fb2d5506a62c8f1869b8def928ee955a97da338"
+  },
+  {
+   "path": "02_inputs/设计稿_看板规格.md",
+   "bytes": 6178,
+   "sha256": "078862a954c1fa5e5be743d0a1a524a4986eb6fcf75c39e5def86cdabcefda39"
+  },
+  {
+   "path": "03_reference/BUILD.md",
+   "bytes": 4177,
+   "sha256": "47fb9ad4d6d803deade301479587f59a578728ccb03d614d193590db92c24109"
+  },
+  {
+   "path": "03_reference/index.html",
+   "bytes": 7426,
+   "sha256": "b2cb0e27f0722286bba795eedcba7ce2390360b1c1db27dcdbed8c1a3c40ee7f"
+  },
+  {
+   "path": "03_reference/src/app.js",
+   "bytes": 26450,
+   "sha256": "89ca68425b68f1ac32bb83b86880fbd66c6b17c58f311e24f0c187d78f7f5f39"
+  },
+  {
+   "path": "03_reference/src/data.js",
+   "bytes": 17208,
+   "sha256": "156a30727aba6d88f480b8c918054cf7d8eb23dceb0b971e600150f192f1da0b"
+  },
+  {
+   "path": "03_reference/src/styles.css",
+   "bytes": 8074,
+   "sha256": "3ac3e94830a0529e86d6b699cbe4903dabeb1cf4a9df8dbe7fb5b1324774e0cc"
+  },
+  {
+   "path": "04_rubric/check_reference.py",
+   "bytes": 28053,
+   "sha256": "9985207d370c83c1c587bdfd6b9244f2ddaec91f6a170e145f7d864be858fdab"
+  },
+  {
+   "path": "04_rubric/negatives/README.md",
+   "bytes": 1038,
+   "sha256": "0e9dd72198eb94f27d50d4426f7f5c9f001b233431bbfaa0558fff15602197f3"
+  },
+  {
+   "path": "04_rubric/rubric.md",
+   "bytes": 7486,
+   "sha256": "c6dbde826c56db907a68d908df5c9dd10664b620bee85508fbaacd929c2f0f92"
+  },
+  {
+   "path": "05_license/LICENSE",
+   "bytes": 1114,
+   "sha256": "f47d1cab8237005f696ea2eee7923113eb08261b12a642d74a15e6714febc2b7"
+  },
+  {
+   "path": "05_license/来源说明.md",
+   "bytes": 2913,
+   "sha256": "a93f6c5dc1924786ec8e9718646d7b76194ee2908211efe1d8050c0c90a8fb08"
+  },
+  {
+   "path": "README.md",
+   "bytes": 5796,
+   "sha256": "2b662db276f47a96a5faf2a3f3f1b7222c13092916a324863b7e3c775860e4a1"
+  },
+  {
+   "path": "RUN_LOG.md",
+   "bytes": 2804,
+   "sha256": "b3763dcb1778486398933cf7d19d4f51d272faf206fe167576c4494806bddcc8"
+  },
+  {
+   "path": "evidence/negatives/make_negatives.py",
+   "bytes": 4330,
+   "sha256": "ecfac0e07e3db2a157fa0005982ae476f289a7d324bb4dcd3ecdecef1e427324"
+  },
+  {
+   "path": "evidence/negatives/negative_results.json",
+   "bytes": 1899,
+   "sha256": "829e0f46ca68bfcb2e43519da54fec7436d7b76fcfa28bf220de6f95e956f5e9"
+  },
+  {
+   "path": "evidence/run_evidence.sh",
+   "bytes": 1979,
+   "sha256": "3c3b01d0faa5e28bb28244eac26b1faf68b265ea8640187a3a452a4590b12029"
+  },
+  {
+   "path": "evidence/shots/shot_01_7d_default.png",
+   "bytes": 144051,
+   "sha256": "5b2a1e14b84d479fa004d0514c88662d858ddb5cbaa9bfd307c071849a39ae06"
+  },
+  {
+   "path": "evidence/shots/shot_02_30d_anomaly_selected.png",
+   "bytes": 171159,
+   "sha256": "7f6d28efdb773307ab5f1a1b7021ab2c9da14bc6c01d2ae9309fe286fa45b299"
+  },
+  {
+   "path": "evidence/shots/shot_03_30d_natural.png",
+   "bytes": 165823,
+   "sha256": "1c0bc42aa3bf1d4ea49061bb5fb2d5506a62c8f1869b8def928ee955a97da338"
+  },
+  {
+   "path": "verify_sources.py",
+   "bytes": 4458,
+   "sha256": "c4454ceecc9dc11f1fb6184259b8a249fb99c97c68fbafcde2cf10fb2e09244f"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+/home/ubuntuuser/work/b5/won/10908/pkg/04_rubric/check_reference.py:146: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  n = len(set(img.getdata()))

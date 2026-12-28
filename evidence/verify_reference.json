@@ -1,0 +1,218 @@
+[
+ {
+  "id": "V1",
+  "name": "结构齐备：5 摘要/4 图/2 按钮/aria-pressed 互斥",
+  "ok": true,
+  "detail": "missing=[] types=['line', 'stacked', 'donut', 'scatter'] pressed=['true', 'false']"
+ },
+ {
+  "id": "V2",
+  "name": "摘要 5 块 data-value 非空且含 PUE/1.55 文案",
+  "ok": true,
+  "detail": "values=['1.449', '2026-12-23', '27.2', '100', '1']"
+ },
+ {
+  "id": "V3",
+  "name": "1200×900 无滚动溢出",
+  "ok": true,
+  "detail": "scrollW=1200 scrollH=900 appH=900"
+ },
+ {
+  "id": "V4",
+  "name": "唯一色数 ≥ 24",
+  "ok": true,
+  "detail": "unique_colors=10721"
+ },
+ {
+  "id": "V5",
+  "name": "平均亮度 > 200（明亮浅色、非暗调）",
+  "ok": true,
+  "detail": "mean_luminance=244.2"
+ },
+ {
+  "id": "V6",
+  "name": "console 0 / pageerror 0 / 失败 0 / 外链 0",
+  "ok": true,
+  "detail": "console=0 pageerr=0 failed=0 external=0"
+ },
+ {
+  "id": "V7",
+  "name": "主图 role/aria/grid/阈值带/图例",
+  "ok": true,
+  "detail": "role=img aria=PUE 近 7 天折线图：加权均值 1.449，阈值带上限 1.55，异常日 1 grid=6 upper=1.55/1.55 legend=3"
+ },
+ {
+  "id": "V8",
+  "name": "缺测日可视化：断线、无点、留空柱",
+  "ok": true,
+  "detail": "day=7 miss=['2026-12-24'] pts=6 polys=2 bars=7 bmiss=1 segInMiss=0"
+ },
+ {
+  "id": "F1",
+  "name": "getState 契约字段齐备",
+  "ok": true,
+  "detail": "missing=[] totals_sub=True"
+ },
+ {
+  "id": "F2",
+  "name": "默认态：7 天 / 末有效日选中 / 有效 6 缺测 1",
+  "ok": true,
+  "detail": "range=7 active=2026-12-27 valid=6 miss=1 over=1 avg=1.449"
+ },
+ {
+  "id": "F3",
+  "name": "7 天图元计数（day/pt/bar/seg/scatter/anom）",
+  "ok": true,
+  "detail": "got={'day': 7, 'pt': 6, 'bar': 7, 'seg': 18, 'scat': 6, 'anom': 1} exp={'day': 7, 'pt': 6, 'bar': 7, 'seg': 18, 'scat': 6, 'anom': 1}"
+ },
+ {
+  "id": "F4",
+  "name": "切 30 天：计数、aria-pressed、标题与 data-range",
+  "ok": true,
+  "detail": "got={'day': 30, 'pt': 28, 'bar': 30, 'seg': 84, 'scat': 28, 'anom': 3} pressed=['false', 'true'] title=PUE · 近 30 天"
+ },
+ {
+  "id": "F5",
+  "name": "切回 7 天状态复位",
+  "ok": true,
+  "detail": "range=7 day=7 pt=6 avg=1.449"
+ },
+ {
+  "id": "F6",
+  "name": "悬停 12-23：浮层显示异常与 PUE，移出隐藏",
+  "ok": true,
+  "detail": "hidden=None date=2026-12-23 val=1.71 txt=2026-12-23PUE 1.710 异常 · 冷机常开，自然冷却 0 h afterMoveHidden="
+ },
+ {
+  "id": "F7",
+  "name": "点击选日 12-23：唯一选中、7 行明细、badge/aria-live",
+  "ok": true,
+  "detail": "active=2026-12-23 sel=['2026-12-23'] rows=7 badge=异常 · PUE 1.710 live=已选 2026-12-23，PUE 1.710，异常日 pue=1.71"
+ },
+ {
+  "id": "F8",
+  "name": "点异常日胶囊 12-05 跳转选中",
+  "ok": true,
+  "detail": "active=2026-12-05 badge=异常 · PUE 1.620 date=2026-12-05"
+ },
+ {
+  "id": "F9",
+  "name": "键盘 ← 逐日回退并跳过缺测日",
+  "ok": true,
+  "detail": "seq=['2026-12-26', '2026-12-25', '2026-12-23']"
+ },
+ {
+  "id": "F10",
+  "name": "点缺测日 12-24：badge 缺测、7 行全空",
+  "ok": true,
+  "detail": "active=2026-12-24 badge=缺测 · 不计入均值 vals=['', '', '', '', '', '', ''] live=已选 2026-12-24，缺测日，不计入均值"
+ },
+ {
+  "id": "Q1",
+  "name": "7 天加权均值 PUE = Σtotal/Σit",
+  "ok": true,
+  "detail": "avg=1.4490 exp=1.4492 valid=6 miss=1"
+ },
+ {
+  "id": "Q2",
+  "name": "30 天加权均值 PUE = Σtotal/Σit",
+  "ok": true,
+  "detail": "avg=1.4350 exp=1.4353"
+ },
+ {
+  "id": "Q3",
+  "name": "陷阱 T1：加权≠算术平均（差>0.004）且主值取加权",
+  "ok": true,
+  "detail": "avg=1.4490 naive=1.4550 diff=0.0060 tile=1.449"
+ },
+ {
+  "id": "Q4",
+  "name": "30 天最高 PUE 日与数值",
+  "ok": true,
+  "detail": "date=2026-12-23 pue=1.71 exp=2026-12-23/1.71 tile=2026-12-23"
+ },
+ {
+  "id": "Q5",
+  "name": "7 天制冷占比 = cooling/total",
+  "ok": true,
+  "detail": "share=27.20 exp=27.20 tile=27.2"
+ },
+ {
+  "id": "Q6",
+  "name": "30 天制冷占比且分母为总能耗（非 IT）",
+  "ok": true,
+  "detail": "share=26.50 exp=26.50 alt(cool/it)=38.03"
+ },
+ {
+  "id": "Q7",
+  "name": "自然冷却小时=双条件计数，且严格小于仅湿球达标",
+  "ok": true,
+  "detail": "nat=474 exp=474 wbh=613 exp=613 gap=139"
+ },
+ {
+  "id": "Q8",
+  "name": "陷阱 T2 有牙：异常日湿球达标>0 但自然冷却=0",
+  "ok": true,
+  "detail": "wb_below=24 natural=0 row=0"
+ },
+ {
+  "id": "Q9",
+  "name": "超阈值天数 30/7 且边界日 1.55 严格不计",
+  "ok": true,
+  "detail": "over30=3 over7=1 boundary_pue=1.55 in_anom=False"
+ },
+ {
+  "id": "Q10",
+  "name": "分项合计/单位换算 MWh=1000kWh/逐日加和",
+  "ok": true,
+  "detail": "totals={'it': 295061, 'cooling': 112217, 'loss': 16227, 'total': 423505} mwh=423.505 baddays=[]"
+ },
+ {
+  "id": "Q11",
+  "name": "陷阱 T3：2 个缺测日排除、不按 0 摊薄",
+  "ok": true,
+  "detail": "valid=28 miss=2 sub=加权均值 PUE 1.435 28/30 有效日 · 2 天缺测（不计入） naiveZero=1.342 weighted=1.435"
+ },
+ {
+  "id": "Q12",
+  "name": "堆叠柱 84 段等比映射 + 段和=柱总高/总 kWh",
+  "ok": true,
+  "detail": "bars=30 segs=84 spread=0.0020 badbar=[] badsum=[] parts=True"
+ },
+ {
+  "id": "Q13",
+  "name": "折线 28 点 y 位置线性、缺测无点、峰谷方向",
+  "ok": true,
+  "detail": "pts=28 maxerr=0.05 top=2026-12-23 bottom=2026-12-17"
+ },
+ {
+  "id": "Q14",
+  "name": "异常日高亮集合 = 严格 >1.55 的 3 天",
+  "ok": true,
+  "detail": "flagged=['2026-12-05', '2026-12-14', '2026-12-23'] marks=['2026-12-05', '2026-12-14', '2026-12-23'] exp=['2026-12-05', '2026-12-14', '2026-12-23']"
+ },
+ {
+  "id": "Q15",
+  "name": "散点 28 点数值与 x 位置对拍",
+  "ok": true,
+  "detail": "pts=28 bad=[] maxXErr=0.00 natPts=25"
+ },
+ {
+  "id": "Q16",
+  "name": "上架率环图/负载率仪表/摘要与状态一致",
+  "ok": true,
+  "detail": "donut=73.8 exp=73.8 lg=74.3 exp=74.3 tiles={'sum-pue': '1.435', 'sum-peak': '2026-12-23', 'sum-cool': '26.5', 'sum-nat': '474', 'sum-over': '3'}"
+ },
+ {
+  "id": "Q17",
+  "name": "第二日 12-26 浮层数值与文案",
+  "ok": true,
+  "detail": "txt=2026-12-26PUE 1.407 正常 · 自然冷却 21 h · 湿球 10.6°C val=1.4066"
+ },
+ {
+  "id": "Q18",
+  "name": "口径声明（加权/1.55）+ 对照值 naiveAvgPue 暴露",
+  "ok": true,
+  "detail": "加权文案=True naive暴露=True"
+ }
+]

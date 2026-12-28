@@ -1,0 +1,3 @@
+run_at: 2026-12-28T22:48:16+08:00
+cmd: python3 verify_sources.py
+verify_sources: files=32 missing=0 mismatch=0 extra=0 external_links=0 credentials=0

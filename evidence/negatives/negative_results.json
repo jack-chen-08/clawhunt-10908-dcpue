@@ -1,0 +1,90 @@
+{
+ "total": 4,
+ "all_negative": true,
+ "cases": [
+  {
+   "id": "N1",
+   "name": "均值改算术平均（丢掉能耗加权）",
+   "mutation": "avgPue: rnd(m.weighted, 3), → avgPue: rnd(m.naive, 3),",
+   "verdict": "FAIL",
+   "summary": "SUMMARY 29/36 passed verdict=FAIL",
+   "failed_checks": [
+    "F2",
+    "F5",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q16",
+    "Q18"
+   ],
+   "expect_fail": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "expect_fail_hits": true,
+   "expect_missed": [],
+   "exit_code": 1
+  },
+  {
+   "id": "N2",
+   "name": "自然冷却只数湿球达标（丢掉冷机停机双条件）",
+   "mutation": "naturalHours: m.nat, → naturalHours: m.wbh,",
+   "verdict": "FAIL",
+   "summary": "SUMMARY 34/36 passed verdict=FAIL",
+   "failed_checks": [
+    "Q7",
+    "Q16"
+   ],
+   "expect_fail": [
+    "Q7",
+    "Q16"
+   ],
+   "expect_fail_hits": true,
+   "expect_missed": [],
+   "exit_code": 1
+  },
+  {
+   "id": "N3",
+   "name": "异常日阈值写成 >= 1.55（边界日误判为异常）",
+   "mutation": "var over = vs.filter(function (d) { return d.pue > TH.pueAno → var over = vs.filter(function (d) { return d.pue >= TH.pueAn",
+   "verdict": "FAIL",
+   "summary": "SUMMARY 34/36 passed verdict=FAIL",
+   "failed_checks": [
+    "F4",
+    "Q9"
+   ],
+   "expect_fail": [
+    "Q9",
+    "F4"
+   ],
+   "expect_fail_hits": true,
+   "expect_missed": [],
+   "exit_code": 1
+  },
+  {
+   "id": "N4",
+   "name": "缺测日按 0 计入均值与图线（不排除缺测）",
+   "mutation": "var vs = ds.filter(isValid); → var vs = ds.map(function (d) { return isValid(d) ? d : Objec",
+   "verdict": "FAIL",
+   "summary": "SUMMARY 29/36 passed verdict=FAIL",
+   "failed_checks": [
+    "F2",
+    "F3",
+    "F4",
+    "Q1",
+    "Q3",
+    "Q11",
+    "Q15"
+   ],
+   "expect_fail": [
+    "Q11",
+    "F3",
+    "Q1"
+   ],
+   "expect_fail_hits": true,
+   "expect_missed": [],
+   "exit_code": 1
+  }
+ ]
+}

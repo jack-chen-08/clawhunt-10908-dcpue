@@ -1,0 +1,8 @@
+run_at: 2026-12-28T22:48:16+08:00
+cmd: python3 evidence/negatives/make_negatives.py
+N1 均值改算术平均（丢掉能耗加权） | SUMMARY 29/36 passed verdict=FAIL | 判红=True 预期命中=True 失败项=F2,F5,Q1,Q2,Q3,Q16,Q18
+N2 自然冷却只数湿球达标（丢掉冷机停机双条件） | SUMMARY 34/36 passed verdict=FAIL | 判红=True 预期命中=True 失败项=Q7,Q16
+N3 异常日阈值写成 >= 1.55（边界日误判为异常） | SUMMARY 34/36 passed verdict=FAIL | 判红=True 预期命中=True 失败项=F4,Q9
+N4 缺测日按 0 计入均值与图线（不排除缺测） | SUMMARY 29/36 passed verdict=FAIL | 判红=True 预期命中=True 失败项=F2,F3,F4,Q1,Q3,Q11,Q15
+NEGATIVES 4/4 判红
+neg_exit_code: 0
